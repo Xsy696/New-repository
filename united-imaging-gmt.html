@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联影医疗全球服务管培生 - 成长闯关</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 科技蓝调配色系统 - 玻璃态风格 */
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #1d4ed8;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --cyan: #06b6d4;
+            --teal: #14b8a6;
+
+            /* 中性色 */
+            --bg-dark: #0a0f1a;
+            --bg-card: rgba(20, 30, 48, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+
+            /* 文字层级 */
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-tertiary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* 间距系统 - 8px基数 */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+            --space-8: 64px;
+
+            /* 圆角系统 */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            /* 阴影系统 */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 50%, #0a0f1a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 动态背景 - 医疗设备 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image:
+                radial-gradient(ellipse at 20% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(14, 165, 233, 0.06) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.04) 0%, transparent 60%);
+            animation: bgFloat 25s ease-in-out infinite;
+        }
+
+        /* 医疗设备剪影 */
+        .medical-equipment {
+            position: absolute;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        .equipment-ct {
+            top: 15%;
+            right: 5%;
+            width: 200px;
+            height: 200px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='60' y='40' width='80' height='120' rx='10' fill='%2360a5fa'/%3E%3Crect x='50' y='80' width='20' height='40' rx='5' fill='%2394a3b8'/%3E%3Crect x='130' y='80' width='20' height='40' rx='5' fill='%2394a3b8'/%3E%3Crect x='80' y='150' width='40' height='20' rx='3' fill='%2364748b'/%3E%3Ccircle cx='100' cy='90' r='25' fill='none' stroke='%2360a5fa' stroke-width='3'/%3E%3Cpath d='M85 90 Q100 75 115 90' fill='none' stroke='%233b82f6' stroke-width='2'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .equipment-mr {
+            bottom: 25%;
+            left: 3%;
+            width: 180px;
+            height: 180px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='70' y='50' width='60' height='100' rx='30' fill='none' stroke='%2310b981' stroke-width='8'/%3E%3Crect x='50' y='70' width='20' height='60' rx='5' fill='%2310b981'/%3E%3Crect x='130' y='70' width='20' height='60' rx='5' fill='%2310b981'/%3E%3Ccircle cx='100' cy='90' r='20' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Crect x='85' y='150' width='30' height='15' rx='3' fill='%230647e3'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            animation: float 7s ease-in-out infinite 0.5s;
+        }
+
+        .equipment-linac {
+            top: 45%;
+            right: 8%;
+            width: 160px;
+            height: 160px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='60' y='120' width='80' height='50' rx='5' fill='%23f59e0b'/%3E%3Crect x='80' y='60' width='40' height='60' rx='3' fill='%23fbbf24'/%3E%3Ccircle cx='100' cy='50' r='30' fill='none' stroke='%23f59e0b' stroke-width='4'/%3E%3Cpath d='M100 20 L100 80 M70 50 L130 50' stroke='%23f59e0b' stroke-width='3'/%3E%3Crect x='85' y='165' width='30' height='20' rx='3' fill='%23b45309'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            animation: float 5s ease-in-out infinite 1s;
+        }
+
+        .equipment-dr {
+            bottom: 10%;
+            right: 15%;
+            width: 140px;
+            height: 140px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='70' y='130' width='60' height='40' rx='5' fill='%23a855f7'/%3E%3Crect x='85' y='40' width='30' height='90' rx='3' fill='%23c084fc'/%3E%3Ccircle cx='100' cy='35' r='20' fill='none' stroke='%23a855f7' stroke-width='3'/%3E%3Crect x='90' y='165' width='20' height='25' rx='3' fill='%237c3aed'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            animation: float 8s ease-in-out infinite 2s;
+        }
+
+        .equipment-mi {
+            top: 60%;
+            left: 8%;
+            width: 130px;
+            height: 130px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='60' y='100' width='80' height='60' rx='8' fill='%2306b6d4'/%3E%3Crect x='50' y='50' width='100' height='50' rx='5' fill='%2322d3ee'/%3E%3Ccircle cx='100' cy='75' r='15' fill='none' stroke='%2306b6d4' stroke-width='3'/%3E%3Crect x='80' y='155' width='40' height='25' rx='3' fill='%230891b2'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            animation: float 6.5s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-2%, -2%) rotate(1deg); }
+            66% { transform: translate(2%, -1%) rotate(-1deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* 地球容器 */
+        .earth-container {
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            opacity: 0.7;
+            animation: earthFloat 8s ease-in-out infinite;
+        }
+
+        .earth-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.2));
+        }
+
+        @keyframes earthFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @media (max-width: 1200px) {
+            .earth-container {
+                width: 300px;
+                height: 300px;
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .earth-container {
+                width: 200px;
+                height: 200px;
+                top: 15%;
+                right: -5%;
+                opacity: 0.4;
+            }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: var(--space-8) var(--space-4) var(--space-6);
+            text-align: center;
+        }
+
+        .game-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-2);
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .game-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .player-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            margin-top: var(--space-5);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            font-size: 1.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-3);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-5);
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: var(--space-2) var(--space-4);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .section-title .icon {
+            font-size: 1.25rem;
+        }
+
+        /* Level Map */
+        .level-map {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-8);
+        }
+
+        @media (max-width: 900px) {
+            .level-map { grid-template-columns: 1fr; }
+        }
+
+        .level-node {
+            position: relative;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            border: 1px solid var(--border-glass);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .level-node::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-xl);
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(139, 92, 246, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .level-node:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .level-node:hover::before {
+            opacity: 1;
+        }
+
+        .level-badge {
+            position: absolute;
+            top: -10px;
+            left: var(--space-3);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+        }
+
+        .level-node:nth-child(1) .level-badge { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .level-node:nth-child(2) .level-badge { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+        .level-node:nth-child(3) .level-badge { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+
+        .level-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: var(--space-3);
+            border: 1px solid var(--border-glass);
+        }
+
+        .level-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            color: var(--text-primary);
+        }
+
+        .level-desc {
+            color: var(--text-tertiary);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        .level-rewards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-1);
+            margin-top: var(--space-3);
+        }
+
+        .reward-tag {
+            padding: 6px 12px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Training Path */
+        .training-path {
+            position: relative;
+            padding: var(--space-4) 0;
+        }
+
+        .path-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg,
+                rgba(59, 130, 246, 0.8) 0%,
+                rgba(139, 92, 246, 0.6) 33%,
+                rgba(236, 72, 153, 0.6) 66%,
+                rgba(245, 158, 11, 0.8) 100%);
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .path-line { left: 30px; }
+        }
+
+        /* Stage Nodes */
+        .stage {
+            position: relative;
+            margin-bottom: var(--space-5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage:nth-child(odd) .stage-content { margin-right: 50%; margin-left: var(--space-4); }
+        .stage:nth-child(even) .stage-content { margin-left: 50%; margin-right: var(--space-4); }
+
+        @media (max-width: 768px) {
+            .stage:nth-child(odd) .stage-content,
+            .stage:nth-child(even) .stage-content {
+                margin-left: 80px;
+                margin-right: 0;
+            }
+        }
+
+        .stage-connector {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 2px solid;
+            z-index: 10;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stage-connector:hover {
+            transform: translateX(-50%) scale(1.15);
+        }
+
+        @media (max-width: 768px) {
+            .stage-connector { left: 30px; transform: translateX(-50%); }
+            .stage-connector:hover { transform: translateX(-50%) scale(1.15); }
+        }
+
+        .stage:nth-child(1) .stage-connector { border-color: var(--primary); color: var(--primary-light); }
+        .stage:nth-child(2) .stage-connector { border-color: var(--secondary); color: var(--secondary); }
+        .stage:nth-child(3) .stage-connector { border-color: var(--purple); color: #a78bfa; }
+        .stage:nth-child(4) .stage-connector { border-color: var(--cyan); color: var(--cyan); }
+        .stage:nth-child(5) .stage-connector { border-color: var(--accent); color: var(--accent-light); }
+
+        .stage-content {
+            flex: 1;
+            max-width: 400px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            padding: var(--space-3);
+            border: 1px solid var(--border-glass);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stage-content:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stage-number {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-1);
+        }
+
+        .stage-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .stage-desc {
+            color: var(--text-tertiary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        .stage-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: var(--space-2);
+        }
+
+        .status-locked {
+            background: rgba(100, 116, 139, 0.2);
+            color: var(--text-muted);
+        }
+
+        .status-unlocked {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        /* Boss Section */
+        .boss-section {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(245, 158, 11, 0.1));
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            margin: var(--space-6) 0;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            text-align: center;
+        }
+
+        .boss-icon {
+            font-size: 3.5rem;
+            margin-bottom: var(--space-3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .boss-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f87171, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-2);
+        }
+
+        .boss-desc {
+            color: var(--text-tertiary);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: var(--space-3);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            backdrop-filter: blur(30px);
+            border-radius: var(--radius-xl);
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.2));
+            padding: var(--space-4);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-glass);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: var(--space-4);
+        }
+
+        /* NPC Cards */
+        .npc-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            margin-bottom: var(--space-3);
+            border-left: 3px solid var(--primary);
+            display: flex;
+            gap: var(--space-3);
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .npc-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .npc-card.highlight {
+            border-left-color: var(--accent);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.05));
+        }
+
+        .npc-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+
+        .npc-info h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .npc-role {
+            color: var(--secondary);
+            font-size: 0.8125rem;
+            margin-bottom: var(--space-1);
+        }
+
+        .npc-desc {
+            color: var(--text-tertiary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* Quest Items */
+        .quest-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            margin-bottom: var(--space-3);
+            border: 1px solid var(--border-glass);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .quest-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--success), var(--secondary));
+        }
+
+        .quest-item:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .quest-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-2);
+        }
+
+        .quest-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .quest-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .quest-desc {
+            color: var(--text-tertiary);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            padding-left: 48px;
+        }
+
+        .quest-reward {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-top: var(--space-2);
+            margin-left: 48px;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        /* Phase Section */
+        .phase-section {
+            margin-bottom: var(--space-4);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-3);
+            padding: var(--space-2) var(--space-3);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary);
+        }
+
+        .phase-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .phase-duration {
+            margin-left: auto;
+            padding: 4px 12px;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary-light);
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .phase-desc {
+            color: var(--text-tertiary);
+            font-size: 0.9375rem;
+            margin-bottom: var(--space-3);
+            padding: 0 var(--space-2);
+        }
+
+        /* Schedule Grid */
+        .schedule-grid {
+            display: grid;
+            gap: var(--space-2);
+        }
+
+        .schedule-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: var(--space-3);
+            align-items: center;
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-item:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .schedule-level {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), var(--danger));
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .schedule-level span {
+            font-size: 0.625rem;
+            opacity: 0.8;
+        }
+
+        .schedule-level strong {
+            font-size: 1.125rem;
+        }
+
+        .schedule-info h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .schedule-info p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        .schedule-time {
+            text-align: right;
+        }
+
+        .schedule-date {
+            color: var(--accent-light);
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+
+        .schedule-duration {
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+        }
+
+        /* Rotation Cards */
+        .rotation-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            margin-bottom: var(--space-2);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            transition: all 0.3s ease;
+        }
+
+        .rotation-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateX(4px);
+        }
+
+        .rotation-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .rotation-info {
+            flex: 1;
+        }
+
+        .rotation-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .rotation-info p {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+        }
+
+        .rotation-duration {
+            padding: 6px 14px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        /* Stat Grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3);
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            text-align: center;
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .stat-box .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-box .label {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+            margin-top: 4px;
+        }
+
+        /* Info Box */
+        .info-box {
+            margin-top: var(--space-4);
+            padding: var(--space-3);
+            background: rgba(59, 130, 246, 0.08);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .info-box strong {
+            color: var(--primary-light);
+        }
+
+        .info-box span {
+            color: var(--text-tertiary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: var(--space-6) var(--space-3);
+            color: var(--text-muted);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer p {
+            font-size: 0.875rem;
+            line-height: 1.8;
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-glass);
+            color: white;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* Animation Classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background with Medical Equipment -->
+    <div class="bg-animation">
+        <div class="grid-overlay"></div>
+        <div class="medical-equipment equipment-ct"></div>
+        <div class="medical-equipment equipment-mr"></div>
+        <div class="medical-equipment equipment-linac"></div>
+        <div class="medical-equipment equipment-dr"></div>
+        <div class="medical-equipment equipment-mi"></div>
+
+        <!-- 地球背景 -->
+        <div class="earth-container">
+            <svg class="earth-svg" viewBox="0 0 400 400">
+                <!-- 地球圆 -->
+                <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(59, 130, 246, 0.15)" stroke-width="1"/>
+                <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(59, 130, 246, 0.2)" stroke-width="0.5"/>
+
+                <!-- 经线 -->
+                <ellipse cx="200" cy="200" rx="150" ry="60" fill="none" stroke="rgba(59, 130, 246, 0.15)" stroke-width="0.8"/>
+                <ellipse cx="200" cy="200" rx="150" ry="100" fill="none" stroke="rgba(59, 130, 246, 0.12)" stroke-width="0.8"/>
+                <ellipse cx="200" cy="200" rx="150" ry="140" fill="none" stroke="rgba(59, 130, 246, 0.1)" stroke-width="0.8"/>
+
+                <!-- 纬线 -->
+                <ellipse cx="200" cy="200" rx="60" ry="150" fill="none" stroke="rgba(59, 130, 246, 0.15)" stroke-width="0.8"/>
+                <ellipse cx="200" cy="200" rx="100" ry="150" fill="none" stroke="rgba(59, 130, 246, 0.12)" stroke-width="0.8"/>
+                <ellipse cx="200" cy="200" rx="140" ry="150" fill="none" stroke="rgba(59, 130, 246, 0.1)" stroke-width="0.8"/>
+
+                <!-- 亚洲/中国区域轮廓 -->
+                <path d="M280 120 Q300 100 320 110 Q340 120 330 150 Q320 180 300 170 Q280 160 280 140 Z"
+                      fill="rgba(59, 130, 246, 0.08)" stroke="rgba(99, 165, 250, 0.3)" stroke-width="0.8"/>
+
+                <!-- 欧洲非洲区域 -->
+                <path d="M160 100 Q190 90 200 120 Q210 160 190 200 Q170 230 150 200 Q140 160 160 100 Z"
+                      fill="rgba(139, 92, 246, 0.06)" stroke="rgba(139, 165, 250, 0.25)" stroke-width="0.6"/>
+
+                <!-- 美洲区域 -->
+                <path d="M80 140 Q100 120 110 160 Q120 200 100 250 Q80 280 70 240 Q60 200 80 140 Z"
+                      fill="rgba(14, 165, 233, 0.06)" stroke="rgba(165, 210, 250, 0.25)" stroke-width="0.6"/>
+
+                <!-- 大洋洲 -->
+                <ellipse cx="320" cy="260" rx="25" ry="20" fill="rgba(16, 185, 129, 0.06)" stroke="rgba(165, 250, 220, 0.2)" stroke-width="0.5"/>
+
+                <!-- 光点 - 城市节点 -->
+                <circle cx="280" cy="130" r="2" fill="rgba(255, 255, 255, 0.6)">
+                    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="310" cy="110" r="1.5" fill="rgba(255, 255, 255, 0.5)">
+                    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="180" cy="140" r="2" fill="rgba(255, 255, 255, 0.5)">
+                    <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="90" cy="180" r="1.5" fill="rgba(255, 255, 255, 0.4)">
+                    <animate attributeName="opacity" values="0.2;0.7;0.2" dur="2.2s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- 连接线 - 航线 -->
+                <path d="M280 130 Q200 80 180 140" fill="none" stroke="rgba(59, 130, 246, 0.3)" stroke-width="0.8" stroke-dasharray="4 4">
+                    <animate attributeName="stroke-dashoffset" values="0 8" dur="2s" repeatCount="indefinite"/>
+                </path>
+                <path d="M310 110 Q250 90 280 130" fill="none" stroke="rgba(99, 165, 250, 0.2)" stroke-width="0.6" stroke-dasharray="3 3">
+                    <animate attributeName="stroke-dashoffset" values="0 6" dur="2.5s" repeatCount="indefinite"/>
+                </path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="game-title">全球服务管培生</h1>
+        <p class="game-subtitle">Growth Adventure · Level Up Your Career</p>
+        <div class="player-stats">
+            <div class="stat-item">
+                <span class="stat-icon">⚡</span>
+                <div>
+                    <div class="stat-value">18个月</div>
+                    <div class="stat-label">培养周期</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🎯</span>
+                <div>
+                    <div class="stat-value">5大关卡</div>
+                    <div class="stat-label">核心挑战</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🏆</span>
+                <div>
+                    <div class="stat-value">VIP导师团</div>
+                    <div class="stat-label">专属带教</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Level 1: 项目定位 & 人才画像 -->
+        <div class="section-header">
+            <div class="section-title">
+                <span class="icon">🗺️</span>
+                <span>新手村 · 项目启航</span>
+            </div>
+        </div>
+
+        <div class="level-map">
+            <div class="level-node" onclick="openModal('position')">
+                <div class="level-badge">主线任务</div>
+                <div class="level-icon">🎯</div>
+                <h3 class="level-title">项目定位</h3>
+                <p class="level-desc">面向未来公司海外服务战略，培养具备全球化视野及售后跨职能能力的潜力人才</p>
+                <div class="level-rewards">
+                    <span class="reward-tag">联影基因</span>
+                    <span class="reward-tag">复合能力</span>
+                    <span class="reward-tag">全球视野</span>
+                </div>
+            </div>
+
+            <div class="level-node" onclick="openModal('talent')">
+                <div class="level-badge">角色设定</div>
+                <div class="level-icon">🎓</div>
+                <h3 class="level-title">人才画像</h3>
+                <p class="level-desc">强烈的自我驱动、极强的沟通协调能力、快速的自我学习能力、愿意深耕售后领域</p>
+                <div class="level-rewards">
+                    <span class="reward-tag">极佳的抗压能力</span>
+                    <span class="reward-tag">强烈的出海意愿</span>
+                </div>
+            </div>
+
+            <div class="level-node" onclick="openModal('rewards')">
+                <div class="level-badge">通关奖励</div>
+                <div class="level-icon">💎</div>
+                <h3 class="level-title">成长收益</h3>
+                <p class="level-desc">2-3年内快速成为跨文化跨职能的售后服务专家，加速全球化管理人才储备</p>
+                <div class="level-rewards">
+                    <span class="reward-tag">跨文化专家</span>
+                    <span class="reward-tag">管理通道</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training Path -->
+        <div class="section-header">
+            <div class="section-title">
+                <span class="icon">⚔️</span>
+                <span>冒险关卡 · 培养体系</span>
+            </div>
+        </div>
+
+        <div class="training-path">
+            <div class="path-line"></div>
+
+            <div class="stage">
+                <div class="stage-connector" onclick="openModal('mentor')">👨‍🏫</div>
+                <div class="stage-content" onclick="openModal('mentor')">
+                    <div class="stage-number">STAGE 01</div>
+                    <h3 class="stage-title">组建战队 · 带教机制</h3>
+                    <p class="stage-desc">集结项目导师、业务导师、HR辅导员，组建专属成长战队</p>
+                    <span class="stage-status status-unlocked">已解锁</span>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div class="stage-connector" onclick="openModal('process')">📋</div>
+                <div class="stage-content" onclick="openModal('process')">
+                    <div class="stage-number">STAGE 02</div>
+                    <h3 class="stage-title">闯关任务 · 过程管理</h3>
+                    <p class="stage-desc">每周记录、月度反馈、双月沟通、阶段汇报，全程跟踪成长</p>
+                    <span class="stage-status status-unlocked">已解锁</span>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div class="stage-connector" onclick="openModal('rotation')">🔄</div>
+                <div class="stage-content" onclick="openModal('rotation')">
+                    <div class="stage-number">STAGE 03</div>
+                    <h3 class="stage-title">训练营地 · 轮岗计划</h3>
+                    <p class="stage-desc">总部集训（3周）+ 服务技术能力培养（9个月）+ 服务全链路轮岗（6个月）</p>
+                    <span class="stage-status status-unlocked">已解锁</span>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div class="stage-connector" onclick="openModal('assessment')">✅</div>
+                <div class="stage-content" onclick="openModal('assessment')">
+                    <div class="stage-number">STAGE 04</div>
+                    <h3 class="stage-title">终极考核 · 评估模式</h3>
+                    <p class="stage-desc">日常考核、轮岗评估、阶段汇报、定岗答辩，全方位能力评估</p>
+                    <span class="stage-status status-unlocked">已解锁</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boss Section -->
+        <div class="boss-section">
+            <div class="boss-icon">👑</div>
+            <h2 class="boss-title">FINAL BOSS · 定岗答辩</h2>
+            <p class="boss-desc">
+                完成全部18个月轮岗关卡后，将面临最终挑战——定岗答辩！<br>
+                展示你的成长历程、业务理解、未来规划，赢得属于你的专属岗位！
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>联影医疗技术集团有限公司 · United Imaging Healthcare</p>
+        <p style="margin-top: 8px; font-size: 0.75rem;">用心 · 抱诚 · 守正 · 创新</p>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- Modal: 项目定位 -->
+    <div class="modal-overlay" id="modal-position">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span>🎯</span>
+                    <span>项目定位</span>
+                </div>
+                <button class="modal-close" onclick="closeModal('position')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">🎯</div>
+                        <h4 class="quest-title">战略目标</h4>
+                    </div>
+                    <p class="quest-desc">为联影医疗全球服务业务培养未来的管理骨干和技术领军人才，构建可持续发展的人才梯队，支撑公司全球化战略落地。</p>
+                </div>
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">🌍</div>
+                        <h4 class="quest-title">全球视野</h4>
+                    </div>
+                    <p class="quest-desc">通过跨地域、跨业务的轮岗培养，让管培生深入了解全球医疗服务市场格局，建立国际化思维格局和跨文化沟通能力。</p>
+                </div>
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">📈</div>
+                        <h4 class="quest-title">快速成长</h4>
+                    </div>
+                    <p class="quest-desc">提供系统化培养体系和丰富的实战机会，在18个月培养周期内完成从职场新人到管理者的蜕变，实现个人职业价值的快速提升。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 人才画像 -->
+    <div class="modal-overlay" id="modal-talent">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span>🎓</span>
+                    <span>人才画像</span>
+                </div>
+                <button class="modal-close" onclick="closeModal('talent')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">🎓</div>
+                        <h4 class="quest-title">教育背景</h4>
+                    </div>
+                    <p class="quest-desc">国内外知名高校本科及以上学历，医学影像、生物医学工程、电子工程、机械工程、管理学等相关专业优先。</p>
+                </div>
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">💡</div>
+                        <h4 class="quest-title">核心能力</h4>
+                    </div>
+                    <p class="quest-desc">优秀的学习能力和问题解决能力；出色的沟通表达和团队协作能力；较强的抗压能力和适应能力；良好的英语沟通能力。</p>
+                </div>
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">❤️</div>
+                        <h4 class="quest-title">价值观</h4>
+                    </div>
+                    <p class="quest-desc">认同联影"用心、抱诚、守正、创新"的价值观，对医疗事业充满热情，愿意为人类健康事业贡献力量。</p>
+                    <div class="quest-reward">
+                        <span>客户导向 · 结果导向 · 持续学习</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 带教机制 -->
+    <div class="modal-overlay" id="modal-mentor">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span>👨‍🏫</span>
+                    <span>组建战队 · 导师团队</span>
+                </div>
+                <button class="modal-close" onclick="closeModal('mentor')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="npc-card highlight">
+                    <div class="npc-avatar" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">👑</div>
+                    <div class="npc-info">
+                        <h4>陈志伟 - 售后服务总裁</h4>
+                        <div class="npc-role">项目掌舵人 · 战略级导师</div>
+                        <div class="npc-desc">把握管培生项目整体方向，为项目提供战略性指导和资源支持。</div>
+                    </div>
+                </div>
+
+                <div class="npc-card">
+                    <div class="npc-avatar">⚔️</div>
+                    <div class="npc-info">
+                        <h4>项目导师团</h4>
+                        <div class="npc-role">曲溪淼（海外服务）/ 王伟彬（技术支持）/ 张晓军（中国服务）</div>
+                        <div class="npc-desc">负责项目整体运营管理，给予更高业务视野的深度辅导，指导职业发展路线。</div>
+                    </div>
+                </div>
+
+                <div class="npc-card">
+                    <div class="npc-avatar" style="background: linear-gradient(135deg, #0ea5e9, #10b981);">🛡️</div>
+                    <div class="npc-info">
+                        <h4>轮岗业务导师</h4>
+                        <div class="npc-role">各部门业务骨干</div>
+                        <div class="npc-desc">根据培养目标制定具体带教计划，带教指导及复盘，对学习情况进行评估。</div>
+                    </div>
+                </div>
+
+                <div class="npc-card">
+                    <div class="npc-avatar" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">💚</div>
+                    <div class="npc-info">
+                        <h4>HR辅导员</h4>
+                        <div class="npc-role">人力资源部</div>
+                        <div class="npc-desc">项目运营管理、轮岗协调、把控带教效果，关注思想动态，提供个人发展指导。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 过程管理机制 -->
+    <div class="modal-overlay" id="modal-process">
+        <div class="modal">
+            <div class="modal-header" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(16, 185, 129, 0.2));">
+                <div class="modal-title">
+                    <span>📋</span>
+                    <span>闯关任务 · 成长记录</span>
+                </div>
+                <button class="modal-close" onclick="closeModal('process')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">📅</div>
+                        <h4 class="quest-title">每周任务 · 成长周记录</h4>
+                    </div>
+                    <p class="quest-desc">通过飞书记录：本周工作与收获 + 待解决问题与需支持事项 + 下周计划<br><br>发送轮岗业务导师，抄送HR、曲溪淼、王伟彬、张晓军</p>
+                    <div class="quest-reward">奖励：成长积分 +10</div>
+                </div>
+
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">🌙</div>
+                        <h4 class="quest-title">每月任务 · 月度融入计划</h4>
+                    </div>
+                    <p class="quest-desc">月末邮件反馈：主要完成的工作 + 个人成长不足 + 发现的问题及建议<br><br>发送轮岗业务导师，抄送HR、曲溪淼、王伟彬、张晓军</p>
+                    <div class="quest-reward">奖励：成长积分 +30</div>
+                </div>
+
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">🤝</div>
+                        <h4 class="quest-title">双月任务 · 导师沟通会</h4>
+                    </div>
+                    <p class="quest-desc">自主邀约项目导师进行沟通交流，汇报成长进展、探讨职业困惑、寻求发展建议。</p>
+                    <div class="quest-reward">奖励：导师好感度 +10</div>
+                </div>
+
+                <div class="quest-item">
+                    <div class="quest-header">
+                        <div class="quest-icon">📊</div>
+                        <h4 class="quest-title">季度任务 · 阶段总结汇报</h4>
+                    </div>
+                    <p class="quest-desc">对阶段性学习成果进行系统梳理，展示工作成果，接受导师团评估反馈。</p>
+                    <div class="quest-reward">奖励：稀有技能点 +1</div>
+                </div>
+
+                <div class="quest-item" style="border-color: var(--accent);">
+                    <div class="quest-header">
+                        <div class="quest-icon" style="background: rgba(245, 158, 11, 0.2);">🏆</div>
+                        <h4 class="quest-title">终极任务 · 定岗答辩</h4>
+                    </div>
+                    <p class="quest-desc">完成全部轮岗后进行综合答辩，根据表现、意愿和公司需求确定最终岗位。</p>
+                    <div class="quest-reward">奖励：专属岗位 + 职业启航</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 轮岗计划 -->
+    <div class="modal-overlay" id="modal-rotation">
+        <div class="modal">
+            <div class="modal-header" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.2));">
+                <div class="modal-title">
+                    <span>🔄</span>
+                    <span>训练营地 · 轮岗计划（18个月）</span>
+                </div>
+                <button class="modal-close" onclick="closeModal('rotation')">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- Phase 1: 总部集训 -->
+                <div class="phase-section">
+                    <div class="phase-header">
+                        <span>📚</span>
+                        <h3>第一阶段：总部集训</h3>
+                        <span class="phase-duration">3周</span>
+                    </div>
+                    <p class="phase-desc">快速融入企业文化、了解公司基本情况和售后业务概览，学习产品基础理论知识。</p>
+                    <div class="schedule-grid">
+                        <div class="schedule-item">
+                            <div class="schedule-level">
+                                <span>LV.</span>
+                                <strong>1</strong>
+                            </div>
+                            <div class="schedule-info">
+                                <h4>入职培训</h4>
+                                <p>公司文化、规章制度、入职引导</p>
+                            </div>
+                            <div class="schedule-time">
+                                <div class="schedule-date">7月13日上午</div>
+                                <div class="schedule-duration">1个工作日</div>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-level" style="background: linear-gradient(135deg, #10b981, #0ea5e9);">
+                                <span>LV.</span>
+                                <strong>2</strong>
+                            </div>
+                            <div class="schedule-info">
+                                <h4>产品培训</h4>
+                                <p>产品知识、技术原理、临床应用</p>
+                            </div>
+                            <div class="schedule-time">
+                                <div class="schedule-date">7月13日-24日</div>
+                                <div class="schedule-duration">10个工作日</div>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-level" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);">
+                                <span>LV.</span>
+                                <strong>3</strong>
+                            </div>
+                            <div class="schedule-info">
+                                <h4>CS公共课培训</h4>
+                                <p>服务体系、流程规范、最佳实践</p>
+                            </div>
+                            <div class="schedule-time">
+                                <div class="schedule-date">7月27日-28日</div>
+                                <div class="schedule-duration">2个工作日</div>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-level" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+                                <span>LV.</span>
+                                <strong>4</strong>
+                            </div>
+                            <div class="schedule-info">
+                                <h4>CS海外业务公共课培训</h4>
+                                <p>海外市场特点、跨文化沟通、国际业务</p>
+                            </div>
+                            <div class="schedule-time">
+                                <div class="schedule-date">8月4日</div>
+                                <div class="schedule-duration">1个工作日</div>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-level" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">
+                                <span>LV.</span>
+                                <strong>5</strong>
+                            </div>
+                            <div class="schedule-info">
+                                <h4>集团应届生集训</h4>
+                                <p>战略认知、团队协作、职业素养</p>
+                            </div>
+                            <div class="schedule-time">
+                                <div class="schedule-date">8月5日-7日</div>
+                                <div class="schedule-duration">3个工作日</div>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-level" style="background: linear-gradient(135deg, #ef4444, #8b5cf6);">
+                                <span>LV.</span>
+                                <strong>6</strong>
+                            </div>
+                            <div class="schedule-info">
+                                <h4>营销管培生集训</h4>
+                                <p>营销体系、市场洞察、业务拓展</p>
+                            </div>
+                            <div class="schedule-time">
+                                <div class="schedule-date">8月10日-14日</div>
+                                <div class="schedule-duration">5个工作日</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2: 服务技术能力培养 -->
+                <div class="phase-section">
+                    <div class="phase-header" style="border-color: var(--success); background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));">
+                        <span>🔧</span>
+                        <h3>第二阶段：服务技术能力培养</h3>
+                        <span class="phase-duration" style="background: rgba(16, 185, 129, 0.15); color: var(--success);">9个月</span>
+                    </div>
+                    <p class="phase-desc">建立以客户为中心的服务素养，深入了解服务现场，夯实服务专业知识和技能。</p>
+
+                    <div class="rotation-card">
+                        <div class="rotation-icon">🏥</div>
+                        <div class="rotation-info">
+                            <h4>国内客户服务工程师轮岗</h4>
+                            <p>深入一线服务现场，学习设备安装、维护、维修等核心技能，培养客户服务意识</p>
+                        </div>
+                        <span class="rotation-duration">6个月</span>
+                    </div>
+
+                    <div class="rotation-card">
+                        <div class="rotation-icon" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));">🛠️</div>
+                        <div class="rotation-info">
+                            <h4>技术支持轮岗</h4>
+                            <p>掌握远程技术支持、故障诊断、技术方案制定等核心能力</p>
+                        </div>
+                        <span class="rotation-duration">3个月</span>
+                    </div>
+                </div>
+
+                <!-- Phase 3: 服务全链路轮岗 -->
+                <div class="phase-section">
+                    <div class="phase-header" style="border-color: var(--cyan); background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));">
+                        <span>🔗</span>
+                        <h3>第三阶段：服务全链路轮岗</h3>
+                        <span class="phase-duration" style="background: rgba(6, 182, 212, 0.15); color: var(--cyan);">6个月</span>
+                    </div>
+                    <p class="phase-desc">建立服务的全链路协同观和系统性视角，了解服务营销并掌握供应链、交付管理专业知识和技能。</p>
+
+                    <div class="rotation-card">
+                        <div class="rotation-icon" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2));">💼</div>
+                        <div class="rotation-info">
+                            <h4>服务销售轮岗</h4>
+                            <p>学习服务产品销售策略、客户关系管理、商务谈判等营销技能</p>
+                        </div>
+                        <span class="rotation-duration">2个月</span>
+                    </div>
+
+                    <div class="rotation-card">
+                        <div class="rotation-icon" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));">📦</div>
+                        <div class="rotation-info">
+                            <h4>备品管理部轮岗</h4>
+                            <p>了解备件供应链管理、库存优化、物流配送等运营流程</p>
+                        </div>
+                        <span class="rotation-duration">2个月</span>
+                    </div>
+
+                    <div class="rotation-card">
+                        <div class="rotation-icon" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));">📋</div>
+                        <div class="rotation-info">
+                            <h4>项目管理部轮岗</h4>
+                            <p>掌握项目交付管理、进度控制、跨部门协调等管理技能</p>
+                        </div>
+                        <span class="rotation-duration">2个月</span>
+                    </div>
+                </div>
+
+                <div class="info-box" style="background: rgba(139, 92, 246, 0.08); border-color: rgba(139, 92, 246, 0.2);">
+                    <strong style="color: #a78bfa;">培养总结：</strong>
+                    <span>通过18个月的系统化轮岗培养，实现从技术人员到综合管理人才的全面转型</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 考核模式 -->
+    <div class="modal-overlay" id="modal-assessment">
+        <div class="modal">
+            <div class="modal-header" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(239, 68, 68, 0.2));">
+                <div class="modal-title">
+                    <span>✅</span>
+                    <span>属性面板 · 考核维度</span>
+                </div>
+                <button class="modal-close" onclick="closeModal('assessment')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="value">30%</div>
+                        <div class="label">日常考核</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">40%</div>
+                        <div class="label">轮岗考核</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">20%</div>
+                        <div class="label">阶段汇报</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">10%</div>
+                        <div class="label">定岗答辩</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--space-4);">
+                    <div class="quest-item">
+                        <div class="quest-header">
+                            <div class="quest-icon">📊</div>
+                            <h4 class="quest-title">日常考核 (30%)</h4>
+                        </div>
+                        <p class="quest-desc">成长周记录提交情况、月度融入计划完成质量、日常任务执行表现</p>
+                    </div>
+
+                    <div class="quest-item">
+                        <div class="quest-header">
+                            <div class="quest-icon">🔄</div>
+                            <h4 class="quest-title">轮岗考核 (40%)</h4>
+                        </div>
+                        <p class="quest-desc">每个轮岗部门结束时由轮岗业务导师和HR共同评估：业务能力、学习态度、团队协作</p>
+                    </div>
+
+                    <div class="quest-item">
+                        <div class="quest-header">
+                            <div class="quest-icon">📈</div>
+                            <h4 class="quest-title">阶段汇报评估 (20%)</h4>
+                        </div>
+                        <p class="quest-desc">季度/阶段总结汇报表现，评委团（项目导师+HR）进行综合评分</p>
+                    </div>
+
+                    <div class="quest-item" style="border-color: var(--accent);">
+                        <div class="quest-header">
+                            <div class="quest-icon" style="background: rgba(245, 158, 11, 0.2);">🏆</div>
+                            <h4 class="quest-title">定岗答辩 (10%)</h4>
+                        </div>
+                        <p class="quest-desc">最终综合答辩，展示整体成长历程、业务理解深度、未来规划</p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.2);">
+                    <strong style="color: var(--success);">考核结果应用：</strong>
+                    <span>作为轮岗定岗、职业发展通道选择、后续培养资源投入的重要依据</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById(`modal-${type}`);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(`modal-${type}`);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+            }, 2000);
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.level-node, .stage').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
